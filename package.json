@@ -1,0 +1,24 @@
+{
+  "name": "seve-et-cendre-mobile-rpg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
+    "validate:assets": "python3 scripts/validate_asset_manifest.py .",
+    "validate:pwa": "node scripts/check-pwa.mjs",
+    "check": "npm run typecheck && npm run test && npm run validate:assets && npm run build && npm run validate:pwa",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^4.0.15"
+  }
+}

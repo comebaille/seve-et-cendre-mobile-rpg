@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#171525" />
+    <meta name="description" content="Sève & Cendre, un RPG pixel tactile à jouer et installer sur mobile." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>Sève & Cendre</title>
+  </head>
+  <body>
+    <div id="app">
+      <main id="game-shell" aria-label="Sève & Cendre, RPG pixel mobile">
+        <div id="game-canvas" aria-hidden="true"></div>
+
+        <section id="title-screen" class="screen screen--visible" aria-labelledby="game-title">
+          <div class="title-card pixel-panel">
+            <p class="eyebrow">UN RPG PIXEL MOBILE</p>
+            <div class="title-sigil" aria-hidden="true">
+              <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0108.png" alt="" />
+              <span></span>
+              <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0087.png" alt="" />
+            </div>
+            <h1 id="game-title">SÈVE <em>&</em> CENDRE</h1>
+            <p class="subtitle">Rallume les trois Braises-Cœurs. Ouvre le sanctuaire. Affronte le Cerf-Cendre.</p>
+            <div class="title-actions">
+              <button id="new-game-button" class="pixel-button pixel-button--primary" type="button">Nouvelle partie</button>
+              <button id="continue-button" class="pixel-button" type="button" hidden>Continuer</button>
+              <button id="install-button" class="pixel-button pixel-button--quiet" type="button" hidden>Installer l’app</button>
+            </div>
+            <p class="install-note">Pensé pour le tactile · jouable hors connexion après le premier chargement</p>
+          </div>
+        </section>
+
+        <section id="hud" class="hud" aria-label="Informations de jeu" hidden>
+          <div class="hud-left">
+            <div class="status-card pixel-panel">
+              <div class="portrait"><img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0098.png" alt="Portrait de Maë" /></div>
+              <div class="bars">
+                <div class="bar-label"><span>MAË</span><span id="health-label">100 / 100</span></div>
+                <div class="bar bar--health"><span id="health-bar"></span></div>
+                <div class="bar bar--dash"><span id="dash-bar"></span></div>
+              </div>
+            </div>
+            <div id="quest-card" class="quest-card pixel-panel" aria-live="polite">
+              <span class="quest-kicker">QUÊTE</span>
+              <strong id="quest-title">Les Braises-Cœurs</strong>
+              <span id="quest-detail">Trouve les trois gardiens.</span>
+            </div>
+          </div>
+          <div class="hud-right">
+            <div id="sigil-counter" class="sigil-counter pixel-panel" aria-label="Braises récupérées">◇ ◇ ◇</div>
+            <button id="pause-button" class="icon-button pixel-panel" type="button" aria-label="Mettre en pause">Ⅱ</button>
+          </div>
+          <div id="boss-card" class="boss-card pixel-panel" hidden>
+            <div><span>CERF-CENDRE</span><span id="boss-health-label">420 / 420</span></div>
+            <div class="bar bar--boss"><span id="boss-health-bar"></span></div>
+          </div>
+        </section>
+
+        <section id="dialogue-panel" class="dialogue pixel-panel" aria-live="polite" hidden>
+          <img id="dialogue-portrait" src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0100.png" alt="" />
+          <div>
+            <strong id="dialogue-speaker">L’Ancienne</strong>
+            <p id="dialogue-text"></p>
+          </div>
+          <span class="dialogue-hint">TOUCHE POUR CONTINUER</span>
+        </section>
+
+        <section id="blessing-screen" class="screen" aria-labelledby="blessing-title" hidden>
+          <div class="choice-card pixel-panel">
+            <p class="eyebrow">L’AUTEL S’ÉVEILLE</p>
+            <h2 id="blessing-title">Choisis une bénédiction</h2>
+            <div class="blessing-grid">
+              <button class="blessing pixel-button" data-blessing="heart" type="button">
+                <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0115.png" alt="" />
+                <strong>ÉCORCE</strong><span>+20 PV maximum</span>
+              </button>
+              <button class="blessing pixel-button" data-blessing="blade" type="button">
+                <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0104.png" alt="" />
+                <strong>GRIFFE</strong><span>+3 dégâts par coup</span>
+              </button>
+              <button class="blessing pixel-button" data-blessing="wind" type="button">
+                <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0116.png" alt="" />
+                <strong>VENT</strong><span>Ruée rechargée plus vite</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="pause-screen" class="screen" aria-labelledby="pause-title" hidden>
+          <div class="pause-card pixel-panel">
+            <p class="eyebrow">SANCTUAIRE EN SUSPENS</p>
+            <h2 id="pause-title">Pause</h2>
+            <label class="toggle-row"><span>Vibrations</span><input id="vibration-toggle" type="checkbox" checked /></label>
+            <label class="toggle-row"><span>Mouvements réduits</span><input id="motion-toggle" type="checkbox" /></label>
+            <label class="toggle-row"><span>Commandes à gauche</span><input id="handedness-toggle" type="checkbox" /></label>
+            <button id="resume-button" class="pixel-button pixel-button--primary" type="button">Reprendre</button>
+            <button id="quit-button" class="pixel-button pixel-button--quiet" type="button">Retour au titre</button>
+          </div>
+        </section>
+
+        <section id="ending-screen" class="screen" aria-labelledby="ending-title" hidden>
+          <div class="ending-card pixel-panel">
+            <p class="eyebrow">LE SANCTUAIRE RESPIRE À NOUVEAU</p>
+            <h2 id="ending-title">Aube retrouvée</h2>
+            <p>Maë a vaincu le Cerf-Cendre. Les Braises-Cœurs font reculer la pierre et la forêt reprend couleur.</p>
+            <div id="ending-stats" class="ending-stats"></div>
+            <button id="ending-restart-button" class="pixel-button pixel-button--primary" type="button">Rejouer l’aventure</button>
+            <button id="ending-title-button" class="pixel-button" type="button">Écran titre</button>
+          </div>
+        </section>
+
+        <div id="toast" class="toast pixel-panel" role="status" aria-live="polite" hidden></div>
+
+        <div id="touch-controls" class="touch-controls" hidden>
+          <div id="joystick-zone" class="joystick-zone" aria-label="Joystick de déplacement">
+            <div class="joystick-base"><span id="joystick-knob"></span></div>
+          </div>
+          <div class="action-cluster">
+            <button id="interact-action" class="action action--interact" type="button" aria-label="Interagir">
+              <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0063.png" alt="" /><span>AGIR</span>
+            </button>
+            <button id="dash-action" class="action action--dash" type="button" aria-label="Faire une ruée">
+              <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0117.png" alt="" /><span>RUÉE</span>
+            </button>
+            <button id="attack-action" class="action action--attack" type="button" aria-label="Attaquer">
+              <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0104.png" alt="" /><span>FRAPPE</span>
+            </button>
+          </div>
+        </div>
+
+        <aside id="rotate-overlay" aria-live="polite">
+          <img src="./assets/third-party/kenney-tiny-dungeon/Tiles/tile_0068.png" alt="" />
+          <strong>Tourne ton téléphone</strong>
+          <span>L’aventure se joue en mode paysage.</span>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
